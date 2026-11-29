@@ -34,12 +34,10 @@ describe("Attacks", () => {
     const p1 = new Player("Jonas");
     const p2 = new Player("Paul");
     const controller = new GameController(p1, p2);
-    const opponent = controller.players.find(
-      (player) => player !== controller.currentPlayer,
-    );
+    jest.spyOn(Math, "random").mockReturnValue(0);
     expect(controller.playTurn([5, 3])).toBe(true);
     expect(controller.playTurn([0, 0])).toBe(true);
-    expect(opponent.gameboard.attacks[0][0]).toBe("miss");
+    expect(p1.gameboard.attacks[0][0]).toBe("miss");
   });
 });
 
