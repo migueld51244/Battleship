@@ -92,6 +92,18 @@ describe("Win detection", () => {
     jest.restoreAllMocks();
   });
 
+  test("An empty opponent board does not end the game", () => {
+    const p1 = new Player("Jonas");
+    const p2 = new Player("Paul");
+    jest.spyOn(Math, "random").mockReturnValue(0);
+
+    const controller = new GameController(p1, p2);
+
+    expect(controller.playTurn([0, 0])).toBe(true);
+    expect(controller.winner).toBeNull();
+    expect(controller.gameOver).toBe(false);
+  });
+
   test("Correctly stores winner", () => {
     const p1 = new Player("Jonas");
     const p2 = new Player("Paul");
