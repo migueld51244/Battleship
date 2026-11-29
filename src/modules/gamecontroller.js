@@ -7,12 +7,12 @@ export class GameController {
     const adversary = this.players.find(
       (player) => player !== this.currentPlayer,
     );
-    const move = this.currentPlayer.attack(adversary.gameboard, coordinate);
-    
-    if (move) {
+    try {
+      const move = this.currentPlayer.attack(adversary.gameboard, coordinate);
       this.currentPlayer = adversary;
+      return true;
+    } catch (err) {
+      return false;
     }
-    
-    return move;
   }
 }
