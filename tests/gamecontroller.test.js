@@ -33,8 +33,8 @@ describe("Attacks", () => {
   test("Opponent board gets attacked", () => {
     const p1 = new Player("Jonas");
     const p2 = new Player("Paul");
-    const controller = new GameController(p1, p2);
     jest.spyOn(Math, "random").mockReturnValue(0);
+    const controller = new GameController(p1, p2);
     expect(controller.playTurn([5, 3])).toBe(true);
     expect(controller.playTurn([0, 0])).toBe(true);
     expect(p1.gameboard.attacks[0][0]).toBe("miss");
@@ -69,10 +69,11 @@ describe("Turn execution", () => {
     jest.spyOn(Math, "random").mockReturnValue(0);
     const ship = new Ship(2);
     const controller = new GameController(p1, p2);
-    controller.players[1].gameboard.placeShip(ship, [1, 1], "vertical");
+    const opponent = controller.players.find((player) => player !== p1);
+    opponent.gameboard.placeShip(ship, [1, 1], "vertical");
     expect(controller.playTurn([1, 1])).toBe(true);
     expect(controller.currentPlayer).toEqual(p2);
-    expect(controller.players[0].gameboard.attacks[1][1]).toBe("hit");
+    expect(opponent.gameboard.attacks[1][1]).toBe("hit");
   });
 
   test("Missed attack counts as valid and changes current player", () => {
