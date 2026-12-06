@@ -1,0 +1,58 @@
+export function render(player, adversary) {
+  const main = document.querySelector("main");
+  const p = document.createElement("p");
+  p.textContent = player.name;
+  const playerBoard = document.createElement("div");
+  playerBoard.classList.add("player-board");
+  main.replaceChildren();
+  const board = renderBoard(player);
+  const attacks = renderAttack(adversary || player);
+  playerBoard.append(board, attacks);
+  main.append(p, playerBoard);
+}
+
+export function renderBoard(player) {
+  const gameboard = document.createElement("article");
+  gameboard.classList.add("gameboard");
+  for (let i = 0; i < 10; i++) {
+    const col = document.createElement("div");
+    col.classList.add("gameboard-row");
+    for (let j = 0; j < 10; j++) {
+      const square = document.createElement("div");
+      square.classList.add("gameboard-square");
+      if (!player.gameboard.board[i][j]) {
+        square.style.backgroundColor = "grey";
+      } else {
+        square.style.backgroundColor = "black";
+      }
+      col.append(square);
+    }
+    gameboard.append(col);
+  }
+  return gameboard;
+}
+
+export function renderAttack(player) {
+  const attacks = document.createElement("article");
+  attacks.classList.add("attacks");
+  for (let i = 0; i < 10; i++) {
+    const col = document.createElement("div");
+    col.classList.add(`attacks-row-${i}`);
+    col.classList.add(`attacks-row`);
+    for (let j = 0; j < 10; j++) {
+      const square = document.createElement("div");
+      square.classList.add(`attacks-square-${j}`);
+      square.classList.add(`attacks-square`);
+      if (!player.gameboard.attacks[i][j]) {
+        square.style.backgroundColor = "white";
+      } else if (player.gameboard.attacks[i][j] === "hit") {
+        square.style.backgroundColor = "red";
+      } else {
+        square.style.backgroundColor = "blue";
+      }
+      col.append(square);
+    }
+    attacks.append(col);
+  }
+  return attacks;
+}

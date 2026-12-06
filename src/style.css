@@ -28,3 +28,33 @@ header {
   flex-direction: column;
   gap: 0.8rem;
 }
+
+.gameboard {
+  display: flex;
+  flex-direction: column;
+}
+
+.gameboard-row {
+  display: flex;
+}
+
+.attacks {
+  display: flex;
+  flex-direction: column;
+}
+
+.attacks-row {
+  display: flex;
+}
+
+.gameboard-square {
+  border: 1px solid black;
+  width: 20px;
+  height: 20px;
+}
+
+.attacks-square {
+  border: 1px solid black;
+  width: 20px;
+  height: 20px;
+}
