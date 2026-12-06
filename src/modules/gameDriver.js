@@ -170,14 +170,15 @@ document.querySelector("main").addEventListener("click", (e) => {
       makeCPUMove();
       isPassingTurn = true;
       if (controller.gameOver) {
+        clearTimeout(passTurnTimeout);
         document.querySelector(".curr-p-name").textContent =
           `${controller.currentPlayer.name} Won!`;
-        return;
+      } else {
+        passTurnTimeout = setTimeout(() => {
+          isPassingTurn = false;
+          renderCurrentTurn();
+        }, 1000);
       }
-      passTurnTimeout = setTimeout(() => {
-        isPassingTurn = false;
-        renderCurrentTurn();
-      }, 1000);
     }
   }
 });

@@ -15,6 +15,9 @@ button {
   cursor: pointer;
   padding: 0.4rem;
   border-radius: 12px;
+  border: 2px solid rgba(44, 119, 19, 0.6);
+  color: rgb(22, 55, 11);
+  font-family: inherit;
 }
 
 header {
@@ -24,7 +27,7 @@ header {
   background-color: rgba(22, 55, 11, 0.6);
   border-radius: 20px;
   padding: 0.6rem;
-  width: 30%;
+  width: 35%;
   margin: 1rem auto 0;
   text-align: center;
 }
@@ -33,6 +36,12 @@ header {
   display: flex;
   flex-direction: column;
   gap: 0.8rem;
+}
+
+.control-btns {
+  display: flex;
+  gap: 1rem;
+  flex-direction: column;
 }
 
 .gameboard {
