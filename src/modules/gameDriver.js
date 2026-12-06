@@ -41,10 +41,14 @@ document.querySelector("main").addEventListener("click", (e) => {
     if (move) {
       isPassingTurn = true;
       renderTurn(attackingPlayer);
+      if (controller.gameOver) {
+        alert("GAME WON!!!!!!!!!!!!");
+        return;
+      }
       passTurnTimeout = setTimeout(() => {
         isPassingTurn = false;
         renderCurrentTurn();
-      }, 2000);
+      }, 1000);
     }
   }
 });

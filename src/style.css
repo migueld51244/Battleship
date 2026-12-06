@@ -58,3 +58,16 @@ header {
   width: 20px;
   height: 20px;
 }
+
+.player-board {
+  display: flex;
+  gap: 20rem;
+  justify-content: center;
+  align-items: center;
+}
+
+.curr-p-name {
+  color: rgba(22, 55, 11, 0, 98);
+  font-size: 2.1rem;
+  text-align: center;
+}

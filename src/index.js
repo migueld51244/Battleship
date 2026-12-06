@@ -29,6 +29,7 @@ document.body.addEventListener("click", (e) => {
     e.preventDefault();
     const p1Name = document.getElementById("p1-name-input").value;
     const p2Name = document.getElementById("p2-name-input").value;
+    document.querySelector('form').remove()
     startMultiplayer(p1Name, p2Name);
   }
 });

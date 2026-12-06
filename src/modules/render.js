@@ -1,7 +1,8 @@
 export function render(player, adversary) {
   const main = document.querySelector("main");
   const p = document.createElement("p");
-  p.textContent = player.name;
+  p.classList.add("curr-p-name");
+  p.textContent = `Current Player: ${player.name}`;
   const playerBoard = document.createElement("div");
   playerBoard.classList.add("player-board");
   main.replaceChildren();
