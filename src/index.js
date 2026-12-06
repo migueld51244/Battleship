@@ -1,10 +1,32 @@
 import "./style.css";
-import { startMultiplayer } from "./modules/gameDriver.js";
+import { startSingleplayer, startMultiplayer } from "./modules/gameDriver.js";
 
-
+const singlePlayerBtn = document.getElementById("sp-game-btn");
 const multiPlayerBtn = document.getElementById("mp-game-btn");
+const main = document.querySelector("main");
+
+singlePlayerBtn.addEventListener("click", () => {
+  multiPlayerBtn.disabled = false;
+  const form = document.createElement("form");
+  const start = document.createElement("button");
+  start.textContent = "Start game!";
+  start.classList.add("init-game-sp");
+
+  const playerArea = document.createElement("div");
+  const playerLabel = document.createElement("label");
+  const playerName = document.createElement("input");
+  playerName.id = "p-name-input";
+  playerLabel.textContent = "Enter player name:";
+  playerArea.append(playerLabel, playerName);
+  form.append(playerArea, start);
+
+  main.replaceChildren();
+  main.append(form);
+  singlePlayerBtn.disabled = true;
+});
 
 multiPlayerBtn.addEventListener("click", () => {
+  singlePlayerBtn.disabled = false;
   const form = document.createElement("form");
   const start = document.createElement("button");
   start.textContent = "Start game!";
@@ -22,8 +44,18 @@ multiPlayerBtn.addEventListener("click", () => {
   p1Area.append(p1Label, p1Name);
   p2Area.append(p2Label, p2Name);
   form.append(p1Area, p2Area, start);
-  document.body.append(form);
+  main.replaceChildren();
+  main.append(form);
   multiPlayerBtn.disabled = true;
+});
+
+document.body.addEventListener("click", (e) => {
+  if (e.target.matches(".init-game-sp")) {
+    e.preventDefault();
+    const pName = document.getElementById("p-name-input").value;
+    document.querySelector("form").remove();
+    startSingleplayer(pName);
+  }
 });
 
 document.body.addEventListener("click", (e) => {
@@ -31,7 +63,7 @@ document.body.addEventListener("click", (e) => {
     e.preventDefault();
     const p1Name = document.getElementById("p1-name-input").value;
     const p2Name = document.getElementById("p2-name-input").value;
-    document.querySelector('form').remove()
+    document.querySelector("form").remove();
     startMultiplayer(p1Name, p2Name);
   }
 });
