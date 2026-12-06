@@ -126,13 +126,11 @@ document.querySelector("main").addEventListener("click", (e) => {
         isPassingTurn = false;
         renderCurrentTurn();
       }, 1000);
+    } else {
+      return;
     }
     if (isOpponentCPU) {
       makeCPUMove();
-      const opponent = controller.players.find(
-        (other) => other !== controller.currentPlayer,
-      );
-      renderTurn(opponent);
       passTurnTimeout = setTimeout(() => {
         isPassingTurn = false;
         renderCurrentTurn();
