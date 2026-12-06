@@ -26,6 +26,12 @@ export function renderBoard(player) {
       } else {
         square.style.backgroundColor = "black";
       }
+      if (player.gameboard.attacks[i][j] === "hit") {
+        square.textContent = "X";
+        square.style.color = "red";
+      } else if (player.gameboard.attacks[i][j] === "miss") {
+        square.style.backgroundColor = "lightblue";
+      }
       col.append(square);
     }
     gameboard.append(col);
