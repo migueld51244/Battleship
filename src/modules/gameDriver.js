@@ -96,15 +96,10 @@ function makeCPUMove() {
       }
     }
   }
-
-  passTurnTimeout = setTimeout(() => {
-    isPassingTurn = false;
-    renderCurrentTurn();
-  }, 1000);
 }
 
 function queueNeighbors(x, y, human) {
-  const max = controller.currentPlayer.gameboard.board.length;
+  const max = human.gameboard.board.length;
   const neighbors = [
     [x + 1, y],
     [x - 1, y],
@@ -173,6 +168,12 @@ document.querySelector("main").addEventListener("click", (e) => {
     }
     if (isOpponentCPU) {
       makeCPUMove();
+      isPassingTurn = true;
+      if (controller.gameOver) {
+        document.querySelector(".curr-p-name").textContent =
+          `${controller.currentPlayer.name} Won!`;
+        return;
+      }
       passTurnTimeout = setTimeout(() => {
         isPassingTurn = false;
         renderCurrentTurn();
