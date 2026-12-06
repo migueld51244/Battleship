@@ -66,22 +66,64 @@ function isCPUPlaying() {
 }
 
 function makeCPUMove() {
+  const human = controller.players.find(
+    (other) => other !== controller.currentPlayer,
+  );
   let valid = false;
-  while (!valid) {
-    const x = Math.floor(Math.random() * 10);
-    const y = Math.floor(Math.random() * 10);
-    const opponent = controller.players.find(
-      (other) => other !== controller.currentPlayer,
-    );
-    if (!opponent.gameboard.attacks[x][y]) {
-      valid = true;
-      controller.playTurn([x, y]);
+
+  if (cpuQueuedMoves.length > 0) {
+    const coordinate = cpuQueuedMoves.shift();
+    controller.playTurn([coordinate[0], coordinate[1]]);
+    if (human.gameboard.attacks[coordinate[0]][coordinate[1]] === "hit") {
+      const ship = human.gameboard.board[coordinate[0]][coordinate[1]];
+      if (ship.isSunk()) {
+        cpuQueuedMoves = [];
+      } else {
+        queueNeighbors(coordinate[0], coordinate[1], human);
+      }
+    }
+  } else {
+    while (!valid) {
+      const x = Math.floor(Math.random() * 10);
+      const y = Math.floor(Math.random() * 10);
+      if (!human.gameboard.attacks[x][y]) {
+        valid = true;
+        controller.playTurn([x, y]);
+        if (human.gameboard.attacks[x][y] === "hit") {
+          queueNeighbors(x, y, human);
+          console.log(cpuQueuedMoves);
+        }
+      }
     }
   }
+
   passTurnTimeout = setTimeout(() => {
     isPassingTurn = false;
     renderCurrentTurn();
   }, 1000);
+}
+
+function queueNeighbors(x, y, human) {
+  const max = controller.currentPlayer.gameboard.board.length;
+  const neighbors = [
+    [x + 1, y],
+    [x - 1, y],
+    [x, y + 1],
+    [x, y - 1],
+  ];
+
+  neighbors.forEach(([nx, ny]) => {
+    if (nx >= max || nx < 0 || ny >= max || ny < 0) {
+      return;
+    }
+    if (human.gameboard.attacks[nx][ny]) {
+      return;
+    }
+    if (cpuQueuedMoves.some(([qx, qy]) => qx === nx && qy === ny)) {
+      return;
+    }
+    cpuQueuedMoves.push([nx, ny]);
+  });
 }
 
 function makeHumanMove() {
