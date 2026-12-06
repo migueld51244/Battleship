@@ -8,6 +8,7 @@ const main = document.querySelector("main");
 singlePlayerBtn.addEventListener("click", () => {
   multiPlayerBtn.disabled = false;
   const form = document.createElement("form");
+  form.id = "start-game-form";
   const start = document.createElement("button");
   start.textContent = "Start game!";
   start.classList.add("init-game-sp");
@@ -15,6 +16,7 @@ singlePlayerBtn.addEventListener("click", () => {
   const playerArea = document.createElement("div");
   const playerLabel = document.createElement("label");
   const playerName = document.createElement("input");
+  playerName.setAttribute("autocomplete", "off");
   playerName.id = "p-name-input";
   playerLabel.textContent = "Enter player name:";
   playerArea.append(playerLabel, playerName);
@@ -28,6 +30,7 @@ singlePlayerBtn.addEventListener("click", () => {
 multiPlayerBtn.addEventListener("click", () => {
   singlePlayerBtn.disabled = false;
   const form = document.createElement("form");
+  form.id = "start-game-form";
   const start = document.createElement("button");
   start.textContent = "Start game!";
   start.classList.add("init-game-mp");
@@ -41,6 +44,8 @@ multiPlayerBtn.addEventListener("click", () => {
   const p2Label = document.createElement("label");
   p1Label.textContent = "Enter player 1 name:";
   p2Label.textContent = "Enter player 2 name:";
+  p1Name.setAttribute("autocomplete", "off");
+  p2Name.setAttribute("autocomplete", "off");
   p1Area.append(p1Label, p1Name);
   p2Area.append(p2Label, p2Name);
   form.append(p1Area, p2Area, start);

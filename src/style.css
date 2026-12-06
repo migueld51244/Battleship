@@ -91,3 +91,27 @@ header {
   font-size: 2.1rem;
   text-align: center;
 }
+
+#start-game-form {
+  padding: 1rem;
+  border: 2px solid rgb(22, 55, 11);
+  border-radius: 8px;
+  background-color: rgba(78, 150, 78, 0.573);
+  gap: 1.3rem;
+  margin: 2.5rem auto 0;
+  text-align: center;
+  width: 30%;
+  div {
+    align-items: center;
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 2rem;
+  }
+  input {
+    padding: 3.5px;
+    font-family: inherit;
+    font-weight: 500;
+    width: 50%;
+    outline: none;
+  }
+}
