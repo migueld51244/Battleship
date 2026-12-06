@@ -42,7 +42,8 @@ document.querySelector("main").addEventListener("click", (e) => {
       isPassingTurn = true;
       renderTurn(attackingPlayer);
       if (controller.gameOver) {
-        alert("GAME WON!!!!!!!!!!!!");
+        document.querySelector(".curr-p-name").textContent =
+          `${controller.currentPlayer.name} Won!`;
         return;
       }
       passTurnTimeout = setTimeout(() => {

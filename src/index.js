@@ -1,6 +1,7 @@
 import "./style.css";
 import { startMultiplayer } from "./modules/gameDriver.js";
 
+
 const multiPlayerBtn = document.getElementById("mp-game-btn");
 
 multiPlayerBtn.addEventListener("click", () => {
@@ -22,6 +23,7 @@ multiPlayerBtn.addEventListener("click", () => {
   p2Area.append(p2Label, p2Name);
   form.append(p1Area, p2Area, start);
   document.body.append(form);
+  multiPlayerBtn.disabled = true;
 });
 
 document.body.addEventListener("click", (e) => {
