@@ -11,6 +11,10 @@ body {
   background-size: cover;
 }
 
+main {
+  flex: 1;
+}
+
 button {
   cursor: pointer;
   padding: 0.4rem;
@@ -114,4 +118,50 @@ header {
     width: 50%;
     outline: none;
   }
+}
+
+.drawer {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 150px;
+  background-color: rgba(78, 150, 78, 0.8);
+  transition: transform 0.3s ease-in-out;
+  z-index: 100;
+}
+
+.drawer.collapsed {
+  transform: translateY(100%);
+}
+
+.drawer-tab {
+  position: absolute;
+  top: -32px;
+  left: 50%;
+  transform: translateX(-50%);
+  height: 32px;
+  padding: 0 16px;
+  background-color: rgb(22, 55, 11);
+  color: white;
+  border: none;
+  border-radius: 8px 8px 0 0;
+  cursor: pointer;
+  font-family: inherit;
+  font-weight: bold;
+}
+
+.ships-wrapper {
+  display: flex;
+  gap: 2rem;
+  width: fit-content;
+  justify-content: space-between;
+}
+
+.ship-preview {
+  display: flex;
+}
+
+.ship-preview.rotate {
+  flex-direction: column;
 }

@@ -12,6 +12,28 @@ export function render(player, adversary) {
   main.append(p, playerBoard);
 }
 
+export function renderShipsOnDrawer() {
+  const rotateBtn = document.createElement("button");
+  rotateBtn.setAttribute("type", "button");
+  rotateBtn.textContent = "rotate";
+  rotateBtn.id = "rotate-btn";
+  const shipsLengths = [2, 3, 3, 4, 5];
+  const ships = document.createElement("div");
+  ships.classList.add("ships-wrapper");
+  shipsLengths.forEach((length) => {
+    const ship = document.createElement("div");
+    ship.classList.add("ship-preview");
+    for (let i = 0; i < length; i++) {
+      const square = document.createElement("div");
+      square.classList.add("attacks-square");
+      ship.append(square);
+      ships.append(ship);
+    }
+  });
+
+  document.querySelector(".drawer-content").append(rotateBtn, ships);
+}
+
 export function renderBoard(player) {
   const gameboard = document.createElement("article");
   gameboard.classList.add("gameboard");

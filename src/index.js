@@ -1,5 +1,6 @@
 import "./style.css";
 import { startSingleplayer, startMultiplayer } from "./modules/gameDriver.js";
+import { renderShipsOnDrawer } from "./modules/render.js";
 
 const singlePlayerBtn = document.getElementById("sp-game-btn");
 const multiPlayerBtn = document.getElementById("mp-game-btn");
@@ -71,4 +72,21 @@ document.body.addEventListener("click", (e) => {
     document.querySelector("form").remove();
     startMultiplayer(p1Name, p2Name);
   }
+});
+
+const drawer = document.querySelector(".drawer");
+const toggleBtn = document.getElementById("drawer-toggle");
+
+toggleBtn.addEventListener("click", () => {
+  drawer.classList.toggle("collapsed");
+  const isCollapsed = drawer.classList.contains("collapsed");
+  toggleBtn.textContent = isCollapsed ? "▲ Show" : "▼ Hide";
+});
+
+renderShipsOnDrawer();
+
+document.getElementById("rotate-btn").addEventListener("click", () => {
+  document
+    .querySelectorAll(".ship-preview")
+    .forEach((ship) => ship.classList.toggle("rotate"));
 });
