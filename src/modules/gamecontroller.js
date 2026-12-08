@@ -6,6 +6,7 @@ export class GameController {
     this.currentPlayer = pool[Math.floor(Math.random() * pool.length)];
     this.winner = null;
     this.gameOver = false;
+    this.isOpponentCPU = humans.length === 1 ? true : false;
   }
   playTurn(coordinate) {
     if (this.gameOver) return false;

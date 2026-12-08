@@ -1,7 +1,7 @@
 import { Player } from "./player.js";
 import { Ship } from "./ship.js";
 import { GameController } from "./gamecontroller.js";
-import { render } from "./render.js";
+import { render, renderBoard } from "./render.js";
 
 let controller;
 let isPassingTurn = false;
@@ -22,26 +22,13 @@ export function startSingleplayer(playerName) {
   clearTimeout(passTurnTimeout);
   isPassingTurn = false;
   const human = new Player(playerName);
-  const CPU = new Player("Computer");
+  const CPU = new Player("Computer", true);
   const s1 = new Ship(5);
   const s2 = new Ship(2);
   human.gameboard.placeShip(s1, [2, 4], "vertical");
   CPU.gameboard.placeShip(s2, [1, 0], "vertical");
   controller = new GameController(human, CPU);
-  renderCurrentTurn();
-  isOpponentCPU = true;
-  if (controller.currentPlayer.name === "Computer") {
-    alert("cpu time");
-    makeCPUMove();
-    const opponent = controller.players.find(
-      (other) => other !== controller.currentPlayer,
-    );
-    renderTurn(opponent);
-    passTurnTimeout = setTimeout(() => {
-      isPassingTurn = false;
-      renderCurrentTurn();
-    }, 1000);
-  }
+  document.querySelector("main").append(renderBoard(controller.currentPlayer));
 }
 
 export function startMultiplayer(p1Name, p2Name) {
@@ -166,7 +153,7 @@ document.querySelector("main").addEventListener("click", (e) => {
     } else {
       return;
     }
-    if (isOpponentCPU) {
+    if (controller.isOpponentCPU) {
       makeCPUMove();
       isPassingTurn = true;
       if (controller.gameOver) {

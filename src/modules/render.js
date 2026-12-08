@@ -22,13 +22,16 @@ export function renderShipsOnDrawer() {
   ships.classList.add("ships-wrapper");
   shipsLengths.forEach((length) => {
     const ship = document.createElement("div");
+    ship.setAttribute("draggable", "true");
     ship.classList.add("ship-preview");
+    ship.dataset.length = length;
+    ship.dataset.orientation = "horizontal";
     for (let i = 0; i < length; i++) {
       const square = document.createElement("div");
-      square.classList.add("attacks-square");
+      square.classList.add("ship-preview-square");
       ship.append(square);
-      ships.append(ship);
     }
+    ships.append(ship);
   });
 
   document.querySelector(".drawer-content").append(rotateBtn, ships);
