@@ -1,9 +1,9 @@
 export class GameController {
   constructor(p1, p2) {
+    this.players = [p1, p2];
     const humans = this.players.filter((p) => !p.cpu);
     const pool = humans.length ? humans : this.players;
     this.currentPlayer = pool[Math.floor(Math.random() * pool.length)];
-    this.players = [p1, p2];
     this.winner = null;
     this.gameOver = false;
   }
