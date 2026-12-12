@@ -1,6 +1,11 @@
 import "./style.css";
-import { startSingleplayer, startMultiplayer, prepareSP } from "./modules/gameDriver.js";
+import {
+  startSingleplayer,
+  startMultiplayer,
+  prepareSP,
+} from "./modules/gameDriver.js";
 import { renderShipsOnDrawer } from "./modules/render.js";
+import { Ship } from "./modules/ship.js";
 
 const singlePlayerBtn = document.getElementById("sp-game-btn");
 const multiPlayerBtn = document.getElementById("mp-game-btn");
@@ -90,3 +95,14 @@ document.getElementById("rotate-btn").addEventListener("click", () => {
     .querySelectorAll(".ship-preview")
     .forEach((ship) => ship.classList.toggle("rotate"));
 });
+
+document.querySelectorAll(".ship-preview").forEach((shipPreview) => {
+  shipPreview.addEventListener("dragstart", () => {
+    const length = Number(shipPreview.dataset.length);
+    const ship = new Ship(length);
+
+    console.log(ship)
+  });
+});
+
+document.querySelectorAll(".gameboard-square").forEach((square) => {});
