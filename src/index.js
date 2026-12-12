@@ -4,8 +4,11 @@ import {
   startMultiplayer,
   prepareSP,
 } from "./modules/gameDriver.js";
-import { renderShipsOnDrawer } from "./modules/render.js";
+import { renderShipsOnDrawer, clearPreview } from "./modules/render.js";
 import { Ship } from "./modules/ship.js";
+
+let orientation = "horizontal";
+let currLength;
 
 const singlePlayerBtn = document.getElementById("sp-game-btn");
 const multiPlayerBtn = document.getElementById("mp-game-btn");
@@ -94,6 +97,11 @@ document.getElementById("rotate-btn").addEventListener("click", () => {
   document
     .querySelectorAll(".ship-preview")
     .forEach((ship) => ship.classList.toggle("rotate"));
+  if (orientation === "vertical") {
+    orientation = "horizontal";
+  } else {
+    orientation = "vertical";
+  }
 });
 
 const colorBtns = document.querySelectorAll("#color-btn");
@@ -110,7 +118,32 @@ document.querySelectorAll(".ship-preview").forEach((shipPreview) => {
     const length = Number(shipPreview.dataset.length);
     const color = shipPreview.dataset.color;
     const ship = new Ship(length, color);
+    e.dataTransfer.setData("application/json", JSON.stringify(ship));
+    currLength = length;
   });
 });
 
-document.querySelectorAll(".gameboard-square").forEach((square) => {});
+const squares = document.querySelectorAll(".gameboard-square");
+
+document.querySelector("main").addEventListener("dragover", (e) => {
+  if (e.target.matches(".gameboard-square")) {
+    const humanGameboard = document.querySelector("article.gameboard");
+    const x = Number(e.target.dataset.row);
+    const y = Number(e.target.dataset.col);
+    for (let i = 0; i < currLength; i++) {
+      const px = orientation === "horizontal" ? x : x + i;
+      const py = orientation === "horizontal" ? y + i : y;
+      if (px < 10 && py < 10) {
+        const square = humanGameboard.children[px].children[py];
+        square.classList.add('preview')
+        
+      }
+    }
+  }
+});
+
+document.querySelector("main").addEventListener("dragleave", (e) => {
+  if (e.target.matches(".gameboard-square")) {
+    clearPreview();
+  }
+});
