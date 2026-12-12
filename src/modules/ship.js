@@ -1,10 +1,11 @@
 export class Ship {
-  constructor(length) {
+  constructor(length, color = "#000000") {
     if (!Number.isInteger(length) || length <= 0) {
       throw new Error("Invalid length");
     }
     this.length = length;
     this.hits = 0;
+    this.color = color;
   }
 
   hit() {
