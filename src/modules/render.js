@@ -22,12 +22,20 @@ export function renderShipsOnDrawer() {
   ships.classList.add("ships-wrapper");
   shipsLengths.forEach((length) => {
     const ship = document.createElement("div");
+    const half = Math.round(length / 2);
     ship.setAttribute("draggable", "true");
     ship.classList.add("ship-preview");
     ship.dataset.length = length;
     ship.dataset.orientation = "horizontal";
     for (let i = 0; i < length; i++) {
       const square = document.createElement("div");
+      if (i === half) {
+        const colorBtn = document.createElement("input");
+        colorBtn.id = "color-btn";
+        colorBtn.type = "color";
+        colorBtn.textContent = "color";
+        square.append(colorBtn);
+      }
       square.classList.add("ship-preview-square");
       ship.append(square);
     }

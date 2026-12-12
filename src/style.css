@@ -160,8 +160,15 @@ header {
 
 .ship-preview {
   display: flex;
+  cursor: grab;
 }
 
 .ship-preview.rotate {
   flex-direction: column;
+}
+
+#color-btn {
+  width: 100%;
+  height: 100%;
+  border: none;
 }
