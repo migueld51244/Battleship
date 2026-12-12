@@ -102,4 +102,11 @@ export class Gameboard {
     }
     return true;
   }
+
+  areAllShipsPlaced() {
+    if (this.ships.length === 5) {
+      return true;
+    }
+    return false;
+  }
 }
