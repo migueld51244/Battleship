@@ -96,12 +96,20 @@ document.getElementById("rotate-btn").addEventListener("click", () => {
     .forEach((ship) => ship.classList.toggle("rotate"));
 });
 
-document.querySelectorAll(".ship-preview").forEach((shipPreview) => {
-  shipPreview.addEventListener("dragstart", () => {
-    const length = Number(shipPreview.dataset.length);
-    const ship = new Ship(length);
+const colorBtns = document.querySelectorAll("#color-btn");
 
-    console.log(ship)
+colorBtns.forEach((btn) => {
+  btn.addEventListener("change", () => {
+    const ship = btn.closest("div.ship-preview");
+    ship.dataset.color = btn.value;
+  });
+});
+
+document.querySelectorAll(".ship-preview").forEach((shipPreview) => {
+  shipPreview.addEventListener("dragstart", (e) => {
+    const length = Number(shipPreview.dataset.length);
+    const color = shipPreview.dataset.color;
+    const ship = new Ship(length, color);
   });
 });
 
