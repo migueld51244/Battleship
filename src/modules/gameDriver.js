@@ -18,18 +18,16 @@ function renderCurrentTurn() {
   renderTurn(controller.currentPlayer);
 }
 
-export function startSingleplayer(playerName) {
+export function prepareSP(name) {
   clearTimeout(passTurnTimeout);
   isPassingTurn = false;
-  const human = new Player(playerName);
+  const human = new Player(name);
   const CPU = new Player("Computer", true);
-  const s1 = new Ship(5);
-  const s2 = new Ship(2);
-  human.gameboard.placeShip(s1, [2, 4], "vertical");
-  CPU.gameboard.placeShip(s2, [1, 0], "vertical");
   controller = new GameController(human, CPU);
   document.querySelector("main").append(renderBoard(controller.currentPlayer));
 }
+
+export function startSingleplayer(playerName) {}
 
 export function startMultiplayer(p1Name, p2Name) {
   clearTimeout(passTurnTimeout);
@@ -42,14 +40,6 @@ export function startMultiplayer(p1Name, p2Name) {
   player2.gameboard.placeShip(s2, [1, 0], "vertical");
   controller = new GameController(player1, player2);
   renderCurrentTurn();
-}
-
-function isCPUPlaying() {
-  if (controller.currentPlayer.name === "Computer") {
-    renderTurn(controller.currentPlayer);
-  } else {
-    return true;
-  }
 }
 
 function makeCPUMove() {

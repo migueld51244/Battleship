@@ -1,5 +1,5 @@
 import "./style.css";
-import { startSingleplayer, startMultiplayer } from "./modules/gameDriver.js";
+import { startSingleplayer, startMultiplayer, prepareSP } from "./modules/gameDriver.js";
 import { renderShipsOnDrawer } from "./modules/render.js";
 
 const singlePlayerBtn = document.getElementById("sp-game-btn");
@@ -60,7 +60,7 @@ document.body.addEventListener("click", (e) => {
     e.preventDefault();
     const pName = document.getElementById("p-name-input").value;
     document.querySelector("form").remove();
-    startSingleplayer(pName);
+    prepareSP(pName);
   }
 });
 
