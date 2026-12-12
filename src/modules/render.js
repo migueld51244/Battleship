@@ -54,8 +54,10 @@ export function renderBoard(player) {
     for (let j = 0; j < 10; j++) {
       const square = document.createElement("div");
       square.classList.add("gameboard-square");
+      square.dataset.row = i;
+      square.dataset.col = j;
       if (!player.gameboard.board[i][j]) {
-        square.style.backgroundColor = "grey";
+        square.classList.add("empty-board");
       } else {
         square.style.backgroundColor = "black";
       }
@@ -95,4 +97,10 @@ export function renderAttack(player) {
     attacks.append(col);
   }
   return attacks;
+}
+
+export function clearPreview() {
+  document.querySelectorAll(".gameboard-square").forEach((square) => {
+    square.classList.remove("preview");
+  });
 }
