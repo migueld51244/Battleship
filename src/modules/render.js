@@ -12,7 +12,11 @@ export function render(player, adversary) {
   main.append(p, playerBoard);
 }
 
-export function renderShipsOnDrawer() {
+export function renderShipsOnDrawer(currentPlayer) {
+  let curr = null;
+  if (currentPlayer) {
+    curr = currentPlayer.gameboard.ships;
+  }
   const rotateBtn = document.createElement("button");
   rotateBtn.setAttribute("type", "button");
   rotateBtn.textContent = "rotate";
@@ -28,6 +32,9 @@ export function renderShipsOnDrawer() {
     ship.dataset.length = length;
     ship.dataset.orientation = "horizontal";
     for (let i = 0; i < length; i++) {
+      if (curr) {
+        if (curr.some((ship) => ship.length === i)) continue;
+      }
       const square = document.createElement("div");
       if (i === half) {
         const colorBtn = document.createElement("input");

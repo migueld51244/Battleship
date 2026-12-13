@@ -3,6 +3,7 @@ import {
   startSingleplayer,
   startMultiplayer,
   prepareSP,
+  placeShip,
 } from "./modules/gameDriver.js";
 import { renderShipsOnDrawer, clearPreview } from "./modules/render.js";
 import { Ship } from "./modules/ship.js";
@@ -117,8 +118,12 @@ document.querySelectorAll(".ship-preview").forEach((shipPreview) => {
   shipPreview.addEventListener("dragstart", (e) => {
     const length = Number(shipPreview.dataset.length);
     const color = shipPreview.dataset.color;
+    const shipData = {
+      color: color,
+      length: length,
+    };
     const ship = new Ship(length, color);
-    e.dataTransfer.setData("application/json", JSON.stringify(ship));
+    e.dataTransfer.setData("application/json", JSON.stringify(shipData));
     currLength = length;
   });
 });
@@ -127,6 +132,7 @@ const squares = document.querySelectorAll(".gameboard-square");
 
 document.querySelector("main").addEventListener("dragover", (e) => {
   if (e.target.matches(".gameboard-square")) {
+    e.preventDefault();
     const humanGameboard = document.querySelector("article.gameboard");
     const x = Number(e.target.dataset.row);
     const y = Number(e.target.dataset.col);
@@ -135,8 +141,7 @@ document.querySelector("main").addEventListener("dragover", (e) => {
       const py = orientation === "horizontal" ? y + i : y;
       if (px < 10 && py < 10) {
         const square = humanGameboard.children[px].children[py];
-        square.classList.add('preview')
-        
+        square.classList.add("preview");
       }
     }
   }
@@ -145,5 +150,16 @@ document.querySelector("main").addEventListener("dragover", (e) => {
 document.querySelector("main").addEventListener("dragleave", (e) => {
   if (e.target.matches(".gameboard-square")) {
     clearPreview();
+  }
+});
+
+document.querySelector("main").addEventListener("drop", (e) => {
+  if (e.target.matches(".gameboard-square")) {
+    e.preventDefault();
+    const x = Number(e.target.dataset.row);
+    const y = Number(e.target.dataset.col);
+    const shipData = JSON.parse(e.dataTransfer.getData("application/json"));
+    const ship = new Ship(shipData.length, shipData.color);
+    placeShip(ship, [x, y], orientation);
   }
 });
