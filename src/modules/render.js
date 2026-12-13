@@ -13,6 +13,7 @@ export function render(player, adversary) {
 }
 
 export function renderShipsOnDrawer(currentPlayer) {
+  document.querySelector(".drawer-content").innerHTML = "";
   let curr = null;
   if (currentPlayer) {
     curr = currentPlayer.gameboard.ships;
@@ -25,6 +26,11 @@ export function renderShipsOnDrawer(currentPlayer) {
   const ships = document.createElement("div");
   ships.classList.add("ships-wrapper");
   shipsLengths.forEach((length) => {
+    if (curr) {
+      if (curr.some((ship) => ship.length === length)) {
+        return;
+      }
+    }
     const ship = document.createElement("div");
     const half = Math.round(length / 2);
     ship.setAttribute("draggable", "true");
@@ -32,9 +38,6 @@ export function renderShipsOnDrawer(currentPlayer) {
     ship.dataset.length = length;
     ship.dataset.orientation = "horizontal";
     for (let i = 0; i < length; i++) {
-      if (curr) {
-        if (curr.some((ship) => ship.length === i)) continue;
-      }
       const square = document.createElement("div");
       if (i === half) {
         const colorBtn = document.createElement("input");
@@ -66,7 +69,7 @@ export function renderBoard(player) {
       if (!player.gameboard.board[i][j]) {
         square.classList.add("empty-board");
       } else {
-        square.style.backgroundColor = "black";
+        square.style.backgroundColor = player.gameboard.board[i][j].color;
       }
       if (player.gameboard.attacks[i][j] === "hit") {
         square.textContent = "X";
