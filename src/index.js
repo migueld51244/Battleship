@@ -164,3 +164,9 @@ document.querySelector("main").addEventListener("drop", (e) => {
     canPlayerStart();
   }
 });
+
+document.querySelector('main').addEventListener('click', (e)=>{
+  if(e.target.matches('#start-sp-game')){
+    startSingleplayer()
+  }
+})

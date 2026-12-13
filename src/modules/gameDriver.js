@@ -1,11 +1,7 @@
 import { Player } from "./player.js";
 import { Ship } from "./ship.js";
 import { GameController } from "./gamecontroller.js";
-import {
-  render,
-  renderBoard,
-  renderBoardWithPlacement,
-} from "./render.js";
+import { render, renderBoard, renderBoardWithPlacement } from "./render.js";
 
 let controller;
 let isPassingTurn = false;
@@ -50,9 +46,29 @@ export function prepareSP(name) {
   controller = new GameController(human, CPU);
   document.querySelector("main").innerHTML = "";
   document.querySelector("main").append(renderBoard(controller.currentPlayer));
+  randomlyPlaceShips(CPU);
 }
 
-export function startSingleplayer(playerName) {}
+function randomlyPlaceShips(cpu) {
+  const ships = [2, 3, 3, 4, 5];
+  ships.forEach((length) => {
+    const ship = new Ship(length);
+    let placed = false;
+    while (!placed) {
+      const x = Math.floor(Math.random() * 10);
+      const y = Math.floor(Math.random() * 10);
+      const orientation = Math.random() < 0.5 ? "vertical" : "horizontal";
+      const hasPlaced = cpu.gameboard.placeShip(ship, [x, y], orientation);
+      if (hasPlaced) {
+        placed = true;
+      }
+    }
+  });
+}
+
+export function startSingleplayer() {
+  renderTurn(controller.currentPlayer);
+}
 
 export function startMultiplayer(p1Name, p2Name) {
   clearTimeout(passTurnTimeout);
@@ -173,8 +189,12 @@ document.querySelector("main").addEventListener("click", (e) => {
       isPassingTurn = true;
       if (controller.gameOver) {
         clearTimeout(passTurnTimeout);
+        const human = controller.players.find((player) => !player.cpu);
+        setTimeout(() => {
+          renderTurn(human);
+        }, 1000);
         document.querySelector(".curr-p-name").textContent =
-          `${controller.currentPlayer.name} Won!`;
+          `${controller.winner.name} Won!`;
       } else {
         passTurnTimeout = setTimeout(() => {
           isPassingTurn = false;
