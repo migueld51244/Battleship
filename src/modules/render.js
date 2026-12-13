@@ -29,10 +29,6 @@ export function renderBoardWithPlacement(player, cpu = false) {
 
 export function renderShipsOnDrawer(currentPlayer) {
   document.querySelector(".drawer-content").innerHTML = "";
-  let curr = null;
-  if (currentPlayer) {
-    curr = currentPlayer.gameboard.ships;
-  }
   const rotateBtn = document.createElement("button");
   rotateBtn.setAttribute("type", "button");
   rotateBtn.textContent = "rotate";
@@ -40,15 +36,6 @@ export function renderShipsOnDrawer(currentPlayer) {
   const shipsLengths = [2, 3, 3, 4, 5];
   const ships = document.createElement("div");
   ships.classList.add("ships-wrapper");
-  if (curr) {
-    for (let i = 0; i < curr.length; i++) {
-      const userShip = curr[i];
-      if (shipsLengths.includes(userShip.length)) {
-        const remove = shipsLengths.indexOf(userShip.length);
-        shipsLengths.splice(remove, 1);
-      }
-    }
-  }
 
   shipsLengths.forEach((length) => {
     const ship = document.createElement("div");

@@ -12,6 +12,8 @@ import { Ship } from "./modules/ship.js";
 let orientation = "horizontal";
 let currLength;
 
+let inUseShip;
+
 const singlePlayerBtn = document.getElementById("sp-game-btn");
 const multiPlayerBtn = document.getElementById("mp-game-btn");
 const main = document.querySelector("main");
@@ -115,7 +117,7 @@ document.querySelector(".drawer-content").addEventListener("change", (e) => {
 document.querySelector(".drawer-content").addEventListener("dragstart", (e) => {
   const shipPreview = e.target.closest(".ship-preview");
   if (!shipPreview) return;
-
+  inUseShip = shipPreview;
   const length = Number(shipPreview.dataset.length);
   const color = shipPreview.dataset.color;
   const shipData = { color, length };
@@ -155,8 +157,10 @@ document.querySelector("main").addEventListener("drop", (e) => {
     const y = Number(e.target.dataset.col);
     const shipData = JSON.parse(e.dataTransfer.getData("application/json"));
     const ship = new Ship(shipData.length, shipData.color);
-    placeShip(ship, [x, y], orientation);
+    const placed = placeShip(ship, [x, y], orientation);
     e.dataTransfer.clearData();
+    if (placed) inUseShip.remove();
+    inUseShip = null;
     canPlayerStart();
   }
 });

@@ -5,7 +5,6 @@ import {
   render,
   renderBoard,
   renderBoardWithPlacement,
-  renderShipsOnDrawer,
 } from "./render.js";
 
 let controller;
@@ -30,13 +29,17 @@ export function canPlayerStart() {
 }
 
 export function placeShip(ship, start, orientation) {
-  controller.currentPlayer.gameboard.placeShip(ship, start, orientation);
+  const placed = controller.currentPlayer.gameboard.placeShip(
+    ship,
+    start,
+    orientation,
+  );
   document.querySelector("main").innerHTML = "";
   document
     .querySelector("main")
     .append(renderBoardWithPlacement(controller.currentPlayer));
-  renderShipsOnDrawer(controller.currentPlayer);
   console.log(controller.currentPlayer.gameboard.ships);
+  return placed;
 }
 
 export function prepareSP(name) {

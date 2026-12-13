@@ -175,9 +175,9 @@ header {
 }
 
 .empty-board {
-  background-color: rgb(64, 64, 182);
+  background-color: rgb(14, 116, 144);
 }
 
 .preview {
-  background-color: yellow;
+  background-color: rgb(5, 52, 66);
 }
