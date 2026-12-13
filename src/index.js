@@ -4,6 +4,7 @@ import {
   startMultiplayer,
   prepareSP,
   placeShip,
+  canPlayerStart,
 } from "./modules/gameDriver.js";
 import { renderShipsOnDrawer, clearPreview } from "./modules/render.js";
 import { Ship } from "./modules/ship.js";
@@ -155,6 +156,7 @@ document.querySelector("main").addEventListener("drop", (e) => {
     const shipData = JSON.parse(e.dataTransfer.getData("application/json"));
     const ship = new Ship(shipData.length, shipData.color);
     placeShip(ship, [x, y], orientation);
-    e.dataTransfer.clearData()
+    e.dataTransfer.clearData();
+    canPlayerStart();
   }
 });

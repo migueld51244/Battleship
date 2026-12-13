@@ -12,6 +12,21 @@ export function render(player, adversary) {
   main.append(p, playerBoard);
 }
 
+export function renderBoardWithPlacement(player, cpu = false) {
+  const board = renderBoard(player);
+  const boardWrapper = document.createElement("div");
+  boardWrapper.classList.add("board-wrapper");
+  const resetPlacementBtn = document.createElement("button");
+  resetPlacementBtn.textContent = "Reset placements";
+  const startBtn = document.createElement("button");
+  startBtn.textContent = "Start Game";
+  startBtn.setAttribute("disabled", "true");
+  startBtn.id = "start-sp-game";
+  startBtn.classList.add("start-game-btn");
+  boardWrapper.append(board, resetPlacementBtn, startBtn);
+  return boardWrapper;
+}
+
 export function renderShipsOnDrawer(currentPlayer) {
   document.querySelector(".drawer-content").innerHTML = "";
   let curr = null;
@@ -25,12 +40,17 @@ export function renderShipsOnDrawer(currentPlayer) {
   const shipsLengths = [2, 3, 3, 4, 5];
   const ships = document.createElement("div");
   ships.classList.add("ships-wrapper");
-  shipsLengths.forEach((length) => {
-    if (curr) {
-      if (curr.some((ship) => ship.length === length)) {
-        return;
+  if (curr) {
+    for (let i = 0; i < curr.length; i++) {
+      const userShip = curr[i];
+      if (shipsLengths.includes(userShip.length)) {
+        const remove = shipsLengths.indexOf(userShip.length);
+        shipsLengths.splice(remove, 1);
       }
     }
+  }
+
+  shipsLengths.forEach((length) => {
     const ship = document.createElement("div");
     const half = Math.round(length / 2);
     ship.setAttribute("draggable", "true");

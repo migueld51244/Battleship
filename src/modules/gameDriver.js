@@ -1,7 +1,12 @@
 import { Player } from "./player.js";
 import { Ship } from "./ship.js";
 import { GameController } from "./gamecontroller.js";
-import { render, renderBoard, renderShipsOnDrawer } from "./render.js";
+import {
+  render,
+  renderBoard,
+  renderBoardWithPlacement,
+  renderShipsOnDrawer,
+} from "./render.js";
 
 let controller;
 let isPassingTurn = false;
@@ -18,10 +23,18 @@ function renderCurrentTurn() {
   renderTurn(controller.currentPlayer);
 }
 
+export function canPlayerStart() {
+  if (controller.currentPlayer.gameboard.areAllShipsPlaced()) {
+    document.querySelector(".start-game-btn").disabled = false;
+  }
+}
+
 export function placeShip(ship, start, orientation) {
   controller.currentPlayer.gameboard.placeShip(ship, start, orientation);
   document.querySelector("main").innerHTML = "";
-  document.querySelector("main").append(renderBoard(controller.currentPlayer));
+  document
+    .querySelector("main")
+    .append(renderBoardWithPlacement(controller.currentPlayer));
   renderShipsOnDrawer(controller.currentPlayer);
   console.log(controller.currentPlayer.gameboard.ships);
 }
