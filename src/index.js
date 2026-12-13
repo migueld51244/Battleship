@@ -105,27 +105,21 @@ document.getElementById("rotate-btn").addEventListener("click", () => {
   }
 });
 
-const colorBtns = document.querySelectorAll("#color-btn");
-
-colorBtns.forEach((btn) => {
-  btn.addEventListener("change", () => {
-    const ship = btn.closest("div.ship-preview");
-    ship.dataset.color = btn.value;
-  });
+document.querySelector(".drawer-content").addEventListener("change", (e) => {
+  if (e.target.matches("#color-btn")) {
+    e.target.closest(".ship-preview").dataset.color = e.target.value;
+  }
 });
 
-document.querySelectorAll(".ship-preview").forEach((shipPreview) => {
-  shipPreview.addEventListener("dragstart", (e) => {
-    const length = Number(shipPreview.dataset.length);
-    const color = shipPreview.dataset.color;
-    const shipData = {
-      color: color,
-      length: length,
-    };
-    const ship = new Ship(length, color);
-    e.dataTransfer.setData("application/json", JSON.stringify(shipData));
-    currLength = length;
-  });
+document.querySelector(".drawer-content").addEventListener("dragstart", (e) => {
+  const shipPreview = e.target.closest(".ship-preview");
+  if (!shipPreview) return;
+
+  const length = Number(shipPreview.dataset.length);
+  const color = shipPreview.dataset.color;
+  const shipData = { color, length };
+  e.dataTransfer.setData("application/json", JSON.stringify(shipData));
+  currLength = length;
 });
 
 const squares = document.querySelectorAll(".gameboard-square");
@@ -161,5 +155,6 @@ document.querySelector("main").addEventListener("drop", (e) => {
     const shipData = JSON.parse(e.dataTransfer.getData("application/json"));
     const ship = new Ship(shipData.length, shipData.color);
     placeShip(ship, [x, y], orientation);
+    e.dataTransfer.clearData()
   }
 });
