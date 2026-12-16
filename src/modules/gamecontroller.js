@@ -34,4 +34,12 @@ export class GameController {
       return false;
     }
   }
+  allPlayersPlacedShips() {
+    for (const player of this.players) {
+      if (!player.gameboard.areAllShipsPlaced()) {
+        return false;
+      }
+    }
+    return true;
+  }
 }

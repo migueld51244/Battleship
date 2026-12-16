@@ -5,8 +5,16 @@ import {
   prepareSP,
   placeShip,
   canPlayerStart,
+  prepareMP,
+  getController,
+  renderTurn,
 } from "./modules/gameDriver.js";
-import { renderShipsOnDrawer, clearPreview } from "./modules/render.js";
+import {
+  renderShipsOnDrawer,
+  clearPreview,
+  render,
+  renderBoardWithPlacement,
+} from "./modules/render.js";
 import { Ship } from "./modules/ship.js";
 
 let orientation = "horizontal";
@@ -82,7 +90,7 @@ document.body.addEventListener("click", (e) => {
     const p1Name = document.getElementById("p1-name-input").value;
     const p2Name = document.getElementById("p2-name-input").value;
     document.querySelector("form").remove();
-    startMultiplayer(p1Name, p2Name);
+    prepareMP(p1Name, p2Name);
   }
 });
 
@@ -165,8 +173,26 @@ document.querySelector("main").addEventListener("drop", (e) => {
   }
 });
 
-document.querySelector('main').addEventListener('click', (e)=>{
-  if(e.target.matches('#start-sp-game')){
-    startSingleplayer()
+document.querySelector("main").addEventListener("click", (e) => {
+  if (e.target.matches("#proceed-game")) {
+    const controller = getController();
+    const opponent = controller.players.find(
+      (other) => other !== controller.currentPlayer,
+    );
+
+    if (controller.isOpponentCPU) {
+      if (controller.currentPlayer.gameboard.areAllShipsPlaced()) {
+        renderTurn(controller.currentPlayer);
+        return;
+      }
+    }
+
+    if (controller.allPlayersPlacedShips()) {
+      renderTurn(controller.currentPlayer);
+      return;
+    }
+    controller.currentPlayer = opponent;
+    main.replaceChildren(renderBoardWithPlacement(opponent));
+    renderShipsOnDrawer(controller.currentPlayer);
   }
-})
+});

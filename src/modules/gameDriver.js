@@ -9,7 +9,7 @@ let passTurnTimeout;
 let isOpponentCPU;
 let cpuQueuedMoves = [];
 
-function renderTurn(player) {
+export function renderTurn(player) {
   const opponent = controller.players.find((other) => other !== player);
   render(player, opponent);
 }
@@ -45,8 +45,26 @@ export function prepareSP(name) {
   const CPU = new Player("Computer", true);
   controller = new GameController(human, CPU);
   document.querySelector("main").innerHTML = "";
-  document.querySelector("main").append(renderBoard(controller.currentPlayer));
+  document
+    .querySelector("main")
+    .append(renderBoardWithPlacement(controller.currentPlayer));
   randomlyPlaceShips(CPU);
+}
+
+export function prepareMP(name1, name2) {
+  clearTimeout(passTurnTimeout);
+  isPassingTurn = false;
+  const p1 = new Player(name1);
+  const p2 = new Player(name2);
+  controller = new GameController(p1, p2);
+  document.querySelector("main").innerHTML = "";
+  document
+    .querySelector("main")
+    .append(renderBoardWithPlacement(controller.currentPlayer));
+}
+
+export function getController() {
+  return controller;
 }
 
 function randomlyPlaceShips(cpu) {

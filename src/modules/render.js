@@ -15,15 +15,18 @@ export function render(player, adversary) {
 export function renderBoardWithPlacement(player, cpu = false) {
   const board = renderBoard(player);
   const boardWrapper = document.createElement("div");
+  const boardName = document.createElement("p");
+  boardName.classList.add("curr-p-name");
+  boardName.textContent = `${player.name}'s board`;
   boardWrapper.classList.add("board-wrapper");
   const resetPlacementBtn = document.createElement("button");
   resetPlacementBtn.textContent = "Reset placements";
-  const startBtn = document.createElement("button");
-  startBtn.textContent = "Start Game";
-  startBtn.setAttribute("disabled", "true");
-  startBtn.id = "start-sp-game";
-  startBtn.classList.add("start-game-btn");
-  boardWrapper.append(board, resetPlacementBtn, startBtn);
+  const proceedBtn = document.createElement("button");
+  proceedBtn.textContent = "Proceed";
+  proceedBtn.setAttribute("disabled", "true");
+  proceedBtn.id = "proceed-game";
+  proceedBtn.classList.add("start-game-btn");
+  boardWrapper.append(boardName, board, resetPlacementBtn, proceedBtn);
   return boardWrapper;
 }
 
