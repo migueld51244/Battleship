@@ -11,8 +11,6 @@ import {
 let controller;
 let isPassingTurn = false;
 let passTurnTimeout;
-let isOpponentCPU;
-let cpuQueuedMoves = [];
 
 export function renderTurn(player) {
   const opponent = controller.players.find((other) => other !== player);
@@ -39,7 +37,6 @@ export function placeShip(ship, start, orientation) {
   document
     .querySelector("main")
     .append(renderBoardWithPlacement(controller.currentPlayer));
-  console.log(controller.currentPlayer.gameboard.ships);
   return placed;
 }
 
@@ -127,13 +124,13 @@ function makeCPUMove() {
   );
   let valid = false;
 
-  if (cpuQueuedMoves.length > 0) {
-    const coordinate = cpuQueuedMoves.shift();
+  if (controller.cpuQueuedMoves.length > 0) {
+    const coordinate = controller.cpuQueuedMoves.shift();
     controller.playTurn([coordinate[0], coordinate[1]]);
     if (human.gameboard.attacks[coordinate[0]][coordinate[1]] === "hit") {
       const ship = human.gameboard.board[coordinate[0]][coordinate[1]];
       if (ship.isSunk()) {
-        cpuQueuedMoves = [];
+        controller.cpuQueuedMoves = [];
       } else {
         queueNeighbors(coordinate[0], coordinate[1], human);
       }
@@ -147,7 +144,6 @@ function makeCPUMove() {
         controller.playTurn([x, y]);
         if (human.gameboard.attacks[x][y] === "hit") {
           queueNeighbors(x, y, human);
-          console.log(cpuQueuedMoves);
         }
       }
     }
@@ -170,10 +166,10 @@ function queueNeighbors(x, y, human) {
     if (human.gameboard.attacks[nx][ny]) {
       return;
     }
-    if (cpuQueuedMoves.some(([qx, qy]) => qx === nx && qy === ny)) {
+    if (controller.cpuQueuedMoves.some(([qx, qy]) => qx === nx && qy === ny)) {
       return;
     }
-    cpuQueuedMoves.push([nx, ny]);
+    controller.cpuQueuedMoves.push([nx, ny]);
   });
 }
 

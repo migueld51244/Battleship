@@ -8,6 +8,7 @@ export class GameController {
     this.gameOver = false;
     this.isOpponentCPU = humans.length === 1 ? true : false;
     this.orientation = "horizontal";
+    this.cpuQueuedMoves = [];
   }
   playTurn(coordinate) {
     if (this.gameOver) return false;
