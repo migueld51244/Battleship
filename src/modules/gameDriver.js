@@ -224,13 +224,13 @@ document.querySelector("main").addEventListener("click", (e) => {
     }
     if (controller.isOpponentCPU) {
       makeCPUMove();
-      isPassingTurn = true;
       if (controller.gameOver) {
         clearTimeout(passTurnTimeout);
-        const human = controller.players.find((player) => !player.cpu);
-        setTimeout(() => {
-          renderTurn(human);
-        }, 1000);
+        passTurnTimeout = null;
+        const human = controller.players.find(
+          (player) => player !== controller.currentPlayer,
+        );
+        renderTurn(human);
         document.querySelector(".curr-p-name").textContent =
           `${controller.winner.name} Won!`;
       } else {
