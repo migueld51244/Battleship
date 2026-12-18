@@ -8,6 +8,7 @@ import {
   prepareMP,
   getController,
   renderTurn,
+  toggleOrientation,
 } from "./modules/gameDriver.js";
 import {
   renderShipsOnDrawer,
@@ -17,7 +18,6 @@ import {
 } from "./modules/render.js";
 import { Ship } from "./modules/ship.js";
 
-let orientation = "horizontal";
 let currLength;
 
 let inUseShip;
@@ -103,16 +103,12 @@ toggleBtn.addEventListener("click", () => {
   toggleBtn.textContent = isCollapsed ? "▲ Show" : "▼ Hide";
 });
 
-renderShipsOnDrawer();
-
-document.getElementById("rotate-btn").addEventListener("click", () => {
-  document
-    .querySelectorAll(".ship-preview")
-    .forEach((ship) => ship.classList.toggle("rotate"));
-  if (orientation === "vertical") {
-    orientation = "horizontal";
-  } else {
-    orientation = "vertical";
+document.querySelector("footer").addEventListener("click", (e) => {
+  if (e.target.matches("#rotate-btn")) {
+    document
+      .querySelectorAll(".ship-preview")
+      .forEach((ship) => ship.classList.toggle("rotate"));
+    toggleOrientation();
   }
 });
 
@@ -133,10 +129,9 @@ document.querySelector(".drawer-content").addEventListener("dragstart", (e) => {
   currLength = length;
 });
 
-const squares = document.querySelectorAll(".gameboard-square");
-
 document.querySelector("main").addEventListener("dragover", (e) => {
   if (e.target.matches(".gameboard-square")) {
+    const orientation = getController().orientation;
     e.preventDefault();
     const humanGameboard = document.querySelector("article.gameboard");
     const x = Number(e.target.dataset.row);
@@ -160,6 +155,7 @@ document.querySelector("main").addEventListener("dragleave", (e) => {
 
 document.querySelector("main").addEventListener("drop", (e) => {
   if (e.target.matches(".gameboard-square")) {
+    const orientation = getController().orientation;
     e.preventDefault();
     const x = Number(e.target.dataset.row);
     const y = Number(e.target.dataset.col);

@@ -1,3 +1,5 @@
+import { resetOrientation } from "./gameDriver.js";
+
 export function render(player, adversary) {
   const main = document.querySelector("main");
   const p = document.createElement("p");
@@ -31,6 +33,7 @@ export function renderBoardWithPlacement(player, cpu = false) {
 }
 
 export function renderShipsOnDrawer(currentPlayer) {
+  resetOrientation()
   document.querySelector(".drawer-content").innerHTML = "";
   const rotateBtn = document.createElement("button");
   rotateBtn.setAttribute("type", "button");

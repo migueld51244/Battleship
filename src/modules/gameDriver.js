@@ -1,7 +1,12 @@
 import { Player } from "./player.js";
 import { Ship } from "./ship.js";
 import { GameController } from "./gamecontroller.js";
-import { render, renderBoard, renderBoardWithPlacement } from "./render.js";
+import {
+  render,
+  renderBoard,
+  renderBoardWithPlacement,
+  renderShipsOnDrawer,
+} from "./render.js";
 
 let controller;
 let isPassingTurn = false;
@@ -44,11 +49,25 @@ export function prepareSP(name) {
   const human = new Player(name);
   const CPU = new Player("Computer", true);
   controller = new GameController(human, CPU);
+  renderShipsOnDrawer(controller.currentPlayer);
   document.querySelector("main").innerHTML = "";
   document
     .querySelector("main")
     .append(renderBoardWithPlacement(controller.currentPlayer));
   randomlyPlaceShips(CPU);
+}
+
+export function resetOrientation() {
+  controller.orientation = "horizontal";
+}
+
+export function toggleOrientation() {
+  const orientation = getController().orientation;
+  if (orientation === "vertical") {
+    controller.orientation = "horizontal";
+  } else {
+    controller.orientation = "vertical";
+  }
 }
 
 export function prepareMP(name1, name2) {
@@ -57,6 +76,7 @@ export function prepareMP(name1, name2) {
   const p1 = new Player(name1);
   const p2 = new Player(name2);
   controller = new GameController(p1, p2);
+  renderShipsOnDrawer(controller.currentPlayer);
   document.querySelector("main").innerHTML = "";
   document
     .querySelector("main")
