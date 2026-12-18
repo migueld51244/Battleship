@@ -5,7 +5,7 @@ import {
   queueShip,
   updateTurn,
 } from "../gameDriver.js";
-import { selectorsMap } from "../render.js";
+import { createMPForm, createSPForm, selectorsMap } from "../render.js";
 
 import {
   startSingleplayer,
@@ -29,54 +29,14 @@ import { Ship } from "../ship.js";
 document
   .querySelector(selectorsMap.singlePlayerBtn)
   .addEventListener("click", (e) => {
-    multiPlayerBtn.disabled = false;
-    const form = document.createElement("form");
-    form.id = "start-game-form";
-    const start = document.createElement("button");
-    start.textContent = "Start game!";
-    start.classList.add("init-game-sp");
-
-    const playerArea = document.createElement("div");
-    const playerLabel = document.createElement("label");
-    const playerName = document.createElement("input");
-    playerName.setAttribute("autocomplete", "off");
-    playerName.id = "p-name-input";
-    playerLabel.textContent = "Enter player name:";
-    playerArea.append(playerLabel, playerName);
-    form.append(playerArea, start);
-
-    main.replaceChildren();
-    main.append(form);
-    singlePlayerBtn.disabled = true;
+    e.target.disabled = false;
+    createSPForm()
   });
 
 document
   .querySelector(selectorsMap.multiPlayerBtn)
   .addEventListener("click", (e) => {
-    singlePlayerBtn.disabled = false;
-    const form = document.createElement("form");
-    form.id = "start-game-form";
-    const start = document.createElement("button");
-    start.textContent = "Start game!";
-    start.classList.add("init-game-mp");
-    const p1Area = document.createElement("div");
-    const p2Area = document.createElement("div");
-    const p1Name = document.createElement("input");
-    const p2Name = document.createElement("input");
-    p1Name.id = "p1-name-input";
-    p2Name.id = "p2-name-input";
-    const p1Label = document.createElement("label");
-    const p2Label = document.createElement("label");
-    p1Label.textContent = "Enter player 1 name:";
-    p2Label.textContent = "Enter player 2 name:";
-    p1Name.setAttribute("autocomplete", "off");
-    p2Name.setAttribute("autocomplete", "off");
-    p1Area.append(p1Label, p1Name);
-    p2Area.append(p2Label, p2Name);
-    form.append(p1Area, p2Area, start);
-    main.replaceChildren();
-    main.append(form);
-    multiPlayerBtn.disabled = true;
+    createMPForm()
   });
 
 document.body.addEventListener("click", (e) => {

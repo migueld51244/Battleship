@@ -18,6 +18,55 @@ export const selectorsMap = {
   proceedGameBtn: "#proceed-game",
 };
 
+export function createSPForm() {
+  document.querySelector(selectorsMap.singlePlayerBtn).disabled = true;
+  const form = document.createElement("form");
+  form.id = "start-game-form";
+  const start = document.createElement("button");
+  start.textContent = "Start game!";
+  start.classList.add("init-game-sp");
+
+  const playerArea = document.createElement("div");
+  const playerLabel = document.createElement("label");
+  const playerName = document.createElement("input");
+  playerName.setAttribute("autocomplete", "off");
+  playerName.id = "p-name-input";
+  playerLabel.textContent = "Enter player name:";
+  playerArea.append(playerLabel, playerName);
+  form.append(playerArea, start);
+
+  document.querySelector(selectorsMap.main).replaceChildren();
+  document.querySelector(selectorsMap.main).append(form);
+  document.querySelector(selectorsMap.multiPlayerBtn).disabled = false;
+}
+
+export function createMPForm() {
+  document.querySelector(selectorsMap.multiPlayerBtn).disabled = true;
+  document.querySelector(selectorsMap.singlePlayerBtn).disabled = false;
+  const form = document.createElement("form");
+  form.id = "start-game-form";
+  const start = document.createElement("button");
+  start.textContent = "Start game!";
+  start.classList.add("init-game-mp");
+  const p1Area = document.createElement("div");
+  const p2Area = document.createElement("div");
+  const p1Name = document.createElement("input");
+  const p2Name = document.createElement("input");
+  p1Name.id = "p1-name-input";
+  p2Name.id = "p2-name-input";
+  const p1Label = document.createElement("label");
+  const p2Label = document.createElement("label");
+  p1Label.textContent = "Enter player 1 name:";
+  p2Label.textContent = "Enter player 2 name:";
+  p1Name.setAttribute("autocomplete", "off");
+  p2Name.setAttribute("autocomplete", "off");
+  p1Area.append(p1Label, p1Name);
+  p2Area.append(p2Label, p2Name);
+  form.append(p1Area, p2Area, start);
+  document.querySelector(selectorsMap.main).replaceChildren();
+  document.querySelector(selectorsMap.main).append(form);
+}
+
 export function render(player, adversary) {
   const main = document.querySelector("main");
   const p = document.createElement("p");
