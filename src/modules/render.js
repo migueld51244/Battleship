@@ -1,5 +1,23 @@
 import { resetOrientation } from "./gameDriver.js";
 
+export const selectorsMap = {
+  main: "main",
+  footer: "footer",
+  currentPlayerP: ".curr-p-name",
+  singlePlayerBtn: "#sp-game-btn",
+  multiPlayerBtn: "#mp-game-btn",
+  initGameSPBtn: "#init-game-sp",
+  initGameMPBtn: "#init-game-mp",
+  drawer: ".drawer",
+  toggleDrawerBtn: "#drawer-toggle",
+  rotateShipsBtn: "#rotate-btn",
+  drawerContent: ".drawer-content",
+  colorBtn: "#color-btn",
+  gameboardSquare: ".gameboard-square",
+  attackSquare: ".attacks-square",
+  proceedGameBtn: "#proceed-game",
+};
+
 export function render(player, adversary) {
   const main = document.querySelector("main");
   const p = document.createElement("p");
@@ -33,7 +51,7 @@ export function renderBoardWithPlacement(player, cpu = false) {
 }
 
 export function renderShipsOnDrawer(currentPlayer) {
-  resetOrientation()
+  resetOrientation();
   document.querySelector(".drawer-content").innerHTML = "";
   const rotateBtn = document.createElement("button");
   rotateBtn.setAttribute("type", "button");
@@ -102,11 +120,11 @@ export function renderAttack(player) {
   attacks.classList.add("attacks");
   for (let i = 0; i < 10; i++) {
     const col = document.createElement("div");
-    col.classList.add(`attacks-row-${i}`);
     col.classList.add(`attacks-row`);
     for (let j = 0; j < 10; j++) {
       const square = document.createElement("div");
-      square.classList.add(`attacks-square-${j}`);
+      square.dataset.row = i;
+      square.dataset.col = j;
       square.classList.add(`attacks-square`);
       if (!player.gameboard.attacks[i][j]) {
         square.style.backgroundColor = "white";

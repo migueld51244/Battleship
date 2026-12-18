@@ -11,6 +11,16 @@ import {
 let controller;
 let isPassingTurn = false;
 let passTurnTimeout;
+let inUseShip = null;
+let currLength;
+
+export function queueShip(ship) {
+  inUseShip = ship;
+}
+
+export function queueLength(length) {
+  currLength = length;
+}
 
 export function renderTurn(player) {
   const opponent = controller.players.find((other) => other !== player);
@@ -194,47 +204,15 @@ function makeHumanMove() {
   }
 }
 
-document.querySelector("main").addEventListener("click", (e) => {
-  if (!isPassingTurn && e.target.matches(".attacks-square")) {
-    const x = e.target.parentElement.className;
-    const matchesX = x.match(/(\d+)/);
-    const y = e.target.className;
-    const matchesY = y.match(/(\d+)/);
-    const coordinate = [Number(matchesX[0]), Number(matchesY[0])];
-    const attackingPlayer = controller.currentPlayer;
-    const move = controller.playTurn(coordinate);
-    if (move) {
-      isPassingTurn = true;
-      renderTurn(attackingPlayer);
-      if (controller.gameOver) {
-        document.querySelector(".curr-p-name").textContent =
-          `${controller.currentPlayer.name} Won!`;
-        return;
-      }
-      passTurnTimeout = setTimeout(() => {
-        isPassingTurn = false;
-        renderCurrentTurn();
-      }, 1000);
-    } else {
-      return;
-    }
-    if (controller.isOpponentCPU) {
-      makeCPUMove();
-      if (controller.gameOver) {
-        clearTimeout(passTurnTimeout);
-        passTurnTimeout = null;
-        const human = controller.players.find(
-          (player) => player !== controller.currentPlayer,
-        );
-        renderTurn(human);
-        document.querySelector(".curr-p-name").textContent =
-          `${controller.winner.name} Won!`;
-      } else {
-        passTurnTimeout = setTimeout(() => {
-          isPassingTurn = false;
-          renderCurrentTurn();
-        }, 1000);
-      }
-    }
-  }
-});
+export function getPassingTurn() {
+  return isPassingTurn;
+}
+
+export function clearTurn() {
+  clearTimeout(passTurnTimeout);
+  passTurnTimeout = null;
+}
+
+export function updateTurn(turnParams) {
+  passTurnTimeout = turnParams;
+}
