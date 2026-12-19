@@ -56,8 +56,13 @@ document
 
 document.body.addEventListener("click", (e) => {
   if (e.target.matches(selectorsMap.initGameSPBtn)) {
+    resetGame();
     e.preventDefault();
     const pName = document.getElementById("p-name-input").value;
+    if (!pName) {
+      alert("Please fill out player names");
+      return;
+    }
     document.querySelector("form").remove();
     prepareSP(pName);
   }
@@ -65,9 +70,14 @@ document.body.addEventListener("click", (e) => {
 
 document.body.addEventListener("click", (e) => {
   if (e.target.matches(selectorsMap.initGameMPBtn)) {
+    resetGame();
     e.preventDefault();
     const p1Name = document.getElementById("p1-name-input").value;
     const p2Name = document.getElementById("p2-name-input").value;
+    if (!p1Name || !p2Name) {
+      alert("Please fill out player names");
+      return;
+    }
     document.querySelector("form").remove();
     prepareMP(p1Name, p2Name);
   }
