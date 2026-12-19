@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="609a232ab53e413e38d2.css" />
+    <link
+      rel="shortcut icon"
+      href="65a19546a363274e4fe6.svg"
+      type="image/svg+xml"
+    />
+    <title>Battleship Game</title>
+  <script defer src="main.js"></script></head>
+
+  <body>
+    <header>
+      <h1>Missile Lock</h1>
+      <p>A Battleship Game</p>
+      <div class="control-box">
+        <div class="control-btns">
+          <div class="game-modes-wrapper">
+            <button id="sp-game-btn" type="button">
+              Single Player (vs Computer)
+            </button>
+            <button id="mp-game-btn" type="button">
+              2 Player (pass and play)
+            </button>
+          </div>
+          <button id="reset-game-btn">Reset Game</button>
+        </div>
+        <p class="winner"></p>
+      </div>
+    </header>
+    <main></main>
+    <footer class="drawer collapsed">
+      <button type="button" id="drawer-toggle" class="drawer-tab">Ships Drawer</button>
+      <div class="drawer-content">
+        <p>Start a game to see ships here!</p>
+      </div>
+    </footer>
+  </body>
+</html>
