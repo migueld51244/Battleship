@@ -6,6 +6,7 @@ import {
   renderBoard,
   renderBoardWithPlacement,
   renderShipsOnDrawer,
+  selectorsMap,
 } from "./ui/render.js";
 
 let controller;
@@ -238,4 +239,16 @@ export function resetGame() {
   currLength = null;
   controller = null;
   inUseShip = null;
+}
+
+export function resetPlacements() {
+  controller.currentPlayer.gameboard.ships = [];
+  controller.currentPlayer.gameboard.board = Array.from({ length: 10 }, () =>
+    new Array(10).fill(null),
+  );
+  document.querySelector(selectorsMap.main).replaceChildren();
+  document
+    .querySelector("main")
+    .append(renderBoardWithPlacement(controller.currentPlayer));
+  renderShipsOnDrawer(controller.currentPlayer);
 }

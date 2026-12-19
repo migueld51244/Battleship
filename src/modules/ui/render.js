@@ -17,6 +17,7 @@ export const selectorsMap = {
   attackSquare: ".attacks-square",
   proceedGameBtn: "#proceed-game",
   resetGameBtn: "#reset-game-btn",
+  resetPlacementsBtn: "#reset-placements",
 };
 
 export function createSPForm() {
@@ -91,6 +92,7 @@ export function renderBoardWithPlacement(player, cpu = false) {
   boardWrapper.classList.add("board-wrapper");
   const resetPlacementBtn = document.createElement("button");
   resetPlacementBtn.textContent = "Reset placements";
+  resetPlacementBtn.id = "reset-placements";
   const proceedBtn = document.createElement("button");
   proceedBtn.textContent = "Proceed";
   proceedBtn.setAttribute("disabled", "true");

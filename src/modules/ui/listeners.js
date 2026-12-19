@@ -6,6 +6,7 @@ import {
   queueLength,
   queueShip,
   resetGame,
+  resetPlacements,
   togglePassingTurn,
   updateTurn,
 } from "../gameDriver.js";
@@ -228,3 +229,9 @@ document
     resetGame();
     clearGameUI();
   });
+
+document.querySelector(selectorsMap.main).addEventListener("click", (e) => {
+  if (e.target.matches(selectorsMap.resetPlacementsBtn)) {
+    resetPlacements();
+  }
+});
