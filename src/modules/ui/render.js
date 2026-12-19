@@ -224,10 +224,16 @@ export function clearGameUI() {
 export function renderPassScreen() {
   const screenBg = document.createElement("div");
   const passBtn = document.createElement("button");
+  const passContainer = document.createElement("div");
+  const passMessage = document.createElement("p");
+  passContainer.classList.add("pass-container");
+  passContainer.append(passMessage, passBtn);
   screenBg.classList.add("pass-screen-wrapper");
+  passMessage.textContent = "Hand the device to the next player";
+  passMessage.classList.add("pass-message");
   passBtn.id = "pass-game-btn";
   passBtn.textContent = "Proceed";
-  screenBg.append(passBtn);
+  screenBg.append(passContainer);
   document.body.append(screenBg);
 }
 

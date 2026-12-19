@@ -183,10 +183,25 @@ header {
 }
 
 .pass-screen-wrapper {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
   position: fixed;
   top: 0;
   left: 0;
   width: 100%;
   height: 100%;
-  background-color: rgb(22, 55, 11);
+  background-color: rgba(2, 7, 0, 0.967);
+}
+
+.pass-container {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.pass-message {
+  font-size: 1.2rem;
+  color: white;
 }
