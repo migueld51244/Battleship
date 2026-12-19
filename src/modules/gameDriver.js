@@ -22,8 +22,8 @@ export function queueLength(length) {
   currLength = length;
 }
 
-export function deleteQueuedShip(){
-  inUseShip.remove()
+export function deleteQueuedShip() {
+  inUseShip.remove();
 }
 
 export function renderTurn(player) {
@@ -54,8 +54,8 @@ export function placeShip(ship, start, orientation) {
   return placed;
 }
 
-export function togglePassingTurn(bool){
-  isPassingTurn = bool
+export function togglePassingTurn(bool) {
+  isPassingTurn = bool;
 }
 
 export function prepareSP(name) {
@@ -225,10 +225,17 @@ export function updateTurn(turnParams) {
   passTurnTimeout = turnParams;
 }
 
-export function getCurrLength(){
-  return currLength
+export function getCurrLength() {
+  return currLength;
 }
 
-export function updateLength(length){
-  currLength = length
+export function updateLength(length) {
+  currLength = length;
+}
+
+export function resetGame() {
+  clearTurn();
+  currLength = null;
+  controller = null;
+  inUseShip = null;
 }

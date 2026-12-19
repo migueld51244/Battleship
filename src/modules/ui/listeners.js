@@ -5,10 +5,12 @@ import {
   getPassingTurn,
   queueLength,
   queueShip,
+  resetGame,
   togglePassingTurn,
   updateTurn,
 } from "../gameDriver.js";
 import {
+  clearGameUI,
   closeDrawer,
   createMPForm,
   createSPForm,
@@ -219,3 +221,10 @@ document.querySelector(selectorsMap.main).addEventListener("click", (e) => {
     }
   }
 });
+
+document
+  .querySelector(selectorsMap.resetGameBtn)
+  .addEventListener("click", () => {
+    resetGame();
+    clearGameUI();
+  });

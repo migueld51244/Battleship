@@ -16,6 +16,7 @@ export const selectorsMap = {
   gameboardSquare: ".gameboard-square",
   attackSquare: ".attacks-square",
   proceedGameBtn: "#proceed-game",
+  resetGameBtn: "#reset-game-btn",
 };
 
 export function createSPForm() {
@@ -198,4 +199,11 @@ export function clearPreview() {
 
 export function closeDrawer() {
   document.querySelector(selectorsMap.footer).classList.add("collapsed");
+}
+
+export function clearGameUI() {
+  document.querySelector(selectorsMap.main).replaceChildren();
+  document.querySelector(selectorsMap.singlePlayerBtn).disabled = false;
+  document.querySelector(selectorsMap.multiPlayerBtn).disabled = false;
+  document.querySelector(selectorsMap.drawerContent).replaceChildren();
 }
