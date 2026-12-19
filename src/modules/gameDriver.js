@@ -3,7 +3,6 @@ import { Ship } from "./instances/ship.js";
 import { GameController } from "./instances/gamecontroller.js";
 import {
   render,
-  renderBoard,
   renderBoardWithPlacement,
   renderShipsOnDrawer,
   selectorsMap,
@@ -251,4 +250,26 @@ export function resetPlacements() {
     .querySelector("main")
     .append(renderBoardWithPlacement(controller.currentPlayer));
   renderShipsOnDrawer(controller.currentPlayer);
+}
+
+export function insertShip(e, orientation) {
+  const x = Number(e.target.dataset.row);
+  const y = Number(e.target.dataset.col);
+  const shipData = JSON.parse(e.dataTransfer.getData("application/json"));
+  const ship = new Ship(shipData.length, shipData.color);
+  const placed = placeShip(ship, [x, y], orientation);
+  e.dataTransfer.clearData();
+  if (placed) deleteQueuedShip();
+  queueShip(null);
+  canPlayerStart();
+}
+
+export function getOpponent() {
+  return (opponent = controller.players.find(
+    (other) => other !== controller.currentPlayer,
+  ));
+}
+
+export function toggleCurrentPlayer() {
+  controller.currentPlayer = getOpponent();
 }

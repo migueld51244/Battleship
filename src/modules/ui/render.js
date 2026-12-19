@@ -240,3 +240,39 @@ export function renderPassScreen() {
 export function removePassScreen() {
   document.querySelector(".pass-screen-wrapper").remove();
 }
+
+export function toggleDrawer() {
+  document.querySelector(selectorsMap.drawer).classList.toggle("collapsed");
+  const isCollapsed = document
+    .querySelector(selectorsMap.drawer)
+    .classList.contains("collapsed");
+  document.querySelector(selectorsMap.toggleDrawerBtn).textContent = isCollapsed
+    ? "▲ Show"
+    : "▼ Hide";
+}
+
+export function rotateShipsOnDrawer() {
+  document
+    .querySelectorAll(".ship-preview")
+    .forEach((ship) => ship.classList.toggle("rotate"));
+}
+
+export function repaintShip(event) {
+  const ship = event.target.closest(".ship-preview");
+  ship.dataset.color = event.target.value;
+  ship.style.backgroundColor = event.target.value;
+}
+
+export function displayShipPreview(orientation, length, e) {
+  const humanGameboard = document.querySelector("article.gameboard");
+  const x = Number(e.target.dataset.row);
+  const y = Number(e.target.dataset.col);
+  for (let i = 0; i < length; i++) {
+    const px = orientation === "horizontal" ? x : x + i;
+    const py = orientation === "horizontal" ? y + i : y;
+    if (px < 10 && py < 10) {
+      const square = humanGameboard.children[px].children[py];
+      square.classList.add("preview");
+    }
+  }
+}

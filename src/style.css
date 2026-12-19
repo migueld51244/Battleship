@@ -205,3 +205,10 @@ header {
   font-size: 1.2rem;
   color: white;
 }
+
+input[type="color"]::-webkit-color-swatch-wrapper {
+  padding: 1px;
+}
+input[type="color"]::-webkit-color-swatch {
+  border-radius: 50%;
+}
