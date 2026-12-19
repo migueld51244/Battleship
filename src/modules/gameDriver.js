@@ -22,12 +22,16 @@ export function queueLength(length) {
   currLength = length;
 }
 
+export function deleteQueuedShip(){
+  inUseShip.remove()
+}
+
 export function renderTurn(player) {
   const opponent = controller.players.find((other) => other !== player);
   render(player, opponent);
 }
 
-function renderCurrentTurn() {
+export function renderCurrentTurn() {
   renderTurn(controller.currentPlayer);
 }
 
@@ -48,6 +52,10 @@ export function placeShip(ship, start, orientation) {
     .querySelector("main")
     .append(renderBoardWithPlacement(controller.currentPlayer));
   return placed;
+}
+
+export function togglePassingTurn(bool){
+  isPassingTurn = bool
 }
 
 export function prepareSP(name) {
@@ -128,7 +136,7 @@ export function startMultiplayer(p1Name, p2Name) {
   renderCurrentTurn();
 }
 
-function makeCPUMove() {
+export function makeCPUMove() {
   const human = controller.players.find(
     (other) => other !== controller.currentPlayer,
   );
@@ -215,4 +223,12 @@ export function clearTurn() {
 
 export function updateTurn(turnParams) {
   passTurnTimeout = turnParams;
+}
+
+export function getCurrLength(){
+  return currLength
+}
+
+export function updateLength(length){
+  currLength = length
 }

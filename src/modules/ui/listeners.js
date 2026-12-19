@@ -1,8 +1,11 @@
 import {
   clearTurn,
+  deleteQueuedShip,
+  getCurrLength,
   getPassingTurn,
   queueLength,
   queueShip,
+  togglePassingTurn,
   updateTurn,
 } from "../gameDriver.js";
 import { createMPForm, createSPForm, selectorsMap } from "../render.js";
@@ -17,6 +20,8 @@ import {
   getController,
   renderTurn,
   toggleOrientation,
+  makeCPUMove,
+  renderCurrentTurn,
 } from "../gameDriver.js";
 import {
   renderShipsOnDrawer,
@@ -30,13 +35,13 @@ document
   .querySelector(selectorsMap.singlePlayerBtn)
   .addEventListener("click", (e) => {
     e.target.disabled = false;
-    createSPForm()
+    createSPForm();
   });
 
 document
   .querySelector(selectorsMap.multiPlayerBtn)
   .addEventListener("click", (e) => {
-    createMPForm()
+    createMPForm();
   });
 
 document.body.addEventListener("click", (e) => {
@@ -106,7 +111,7 @@ document.querySelector(selectorsMap.main).addEventListener("dragover", (e) => {
     const humanGameboard = document.querySelector("article.gameboard");
     const x = Number(e.target.dataset.row);
     const y = Number(e.target.dataset.col);
-    for (let i = 0; i < currLength; i++) {
+    for (let i = 0; i < getCurrLength(); i++) {
       const px = orientation === "horizontal" ? x : x + i;
       const py = orientation === "horizontal" ? y + i : y;
       if (px < 10 && py < 10) {
@@ -133,7 +138,7 @@ document.querySelector(selectorsMap.main).addEventListener("drop", (e) => {
     const ship = new Ship(shipData.length, shipData.color);
     const placed = placeShip(ship, [x, y], orientation);
     e.dataTransfer.clearData();
-    if (placed) inUseShip.remove();
+    if (placed) deleteQueuedShip();
     queueShip(null);
     canPlayerStart();
   }
@@ -158,7 +163,9 @@ document.querySelector(selectorsMap.main).addEventListener("click", (e) => {
       return;
     }
     controller.currentPlayer = opponent;
-    main.replaceChildren(renderBoardWithPlacement(opponent));
+    document
+      .querySelector(selectorsMap.main)
+      .replaceChildren(renderBoardWithPlacement(opponent));
     renderShipsOnDrawer(controller.currentPlayer);
   }
 });
@@ -173,7 +180,7 @@ document.querySelector(selectorsMap.main).addEventListener("click", (e) => {
     const attackingPlayer = controller.currentPlayer;
     const move = controller.playTurn(coordinate);
     if (move) {
-      isPassingTurn = true;
+      togglePassingTurn(true);
       renderTurn(attackingPlayer);
       if (controller.gameOver) {
         document.querySelector(".curr-p-name").textContent =
@@ -181,7 +188,7 @@ document.querySelector(selectorsMap.main).addEventListener("click", (e) => {
         return;
       }
       const turnParams = setTimeout(() => {
-        isPassingTurn = false;
+        togglePassingTurn(false);
         renderCurrentTurn();
       }, 1000);
       updateTurn(turnParams);
@@ -198,7 +205,7 @@ document.querySelector(selectorsMap.main).addEventListener("click", (e) => {
           `${controller.winner.name} Won!`;
       } else {
         const turnParams = setTimeout(() => {
-          isPassingTurn = false;
+          togglePassingTurn(false);
           renderCurrentTurn();
         }, 1000);
         updateTurn(turnParams);
