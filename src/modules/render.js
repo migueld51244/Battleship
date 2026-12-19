@@ -6,8 +6,8 @@ export const selectorsMap = {
   currentPlayerP: ".curr-p-name",
   singlePlayerBtn: "#sp-game-btn",
   multiPlayerBtn: "#mp-game-btn",
-  initGameSPBtn: ".init-game-sp",
-  initGameMPBtn: ".init-game-mp",
+  initGameSPBtn: "#init-game-sp",
+  initGameMPBtn: "#init-game-mp",
   drawer: ".drawer",
   toggleDrawerBtn: "#drawer-toggle",
   rotateShipsBtn: "#rotate-btn",
@@ -24,7 +24,7 @@ export function createSPForm() {
   form.id = "start-game-form";
   const start = document.createElement("button");
   start.textContent = "Start game!";
-  start.classList.add("init-game-sp");
+  start.id = "init-game-sp";
 
   const playerArea = document.createElement("div");
   const playerLabel = document.createElement("label");
@@ -47,7 +47,7 @@ export function createMPForm() {
   form.id = "start-game-form";
   const start = document.createElement("button");
   start.textContent = "Start game!";
-  start.classList.add("init-game-mp");
+  start.id = "init-game-mp";
   const p1Area = document.createElement("div");
   const p2Area = document.createElement("div");
   const p1Name = document.createElement("input");
@@ -104,7 +104,7 @@ export function renderShipsOnDrawer(currentPlayer) {
   document.querySelector(".drawer-content").innerHTML = "";
   const rotateBtn = document.createElement("button");
   rotateBtn.setAttribute("type", "button");
-  rotateBtn.textContent = "rotate";
+  rotateBtn.textContent = "Rotate ships";
   rotateBtn.id = "rotate-btn";
   const shipsLengths = [2, 3, 3, 4, 5];
   const ships = document.createElement("div");
@@ -150,6 +150,7 @@ export function renderBoard(player) {
         square.classList.add("empty-board");
       } else {
         square.style.backgroundColor = player.gameboard.board[i][j].color;
+        square.style.borderColor = player.gameboard.board[i][j].color;
       }
       if (player.gameboard.attacks[i][j] === "hit") {
         square.textContent = "X";
@@ -193,4 +194,8 @@ export function clearPreview() {
   document.querySelectorAll(".gameboard-square").forEach((square) => {
     square.classList.remove("preview");
   });
+}
+
+export function closeDrawer() {
+  document.querySelector(selectorsMap.footer).classList.add("collapsed");
 }

@@ -8,7 +8,12 @@ import {
   togglePassingTurn,
   updateTurn,
 } from "../gameDriver.js";
-import { createMPForm, createSPForm, selectorsMap } from "../render.js";
+import {
+  closeDrawer,
+  createMPForm,
+  createSPForm,
+  selectorsMap,
+} from "../render.js";
 
 import {
   startSingleplayer,
@@ -150,6 +155,7 @@ document.querySelector(selectorsMap.main).addEventListener("click", (e) => {
     const opponent = controller.players.find(
       (other) => other !== controller.currentPlayer,
     );
+    closeDrawer();
 
     if (controller.isOpponentCPU) {
       if (controller.currentPlayer.gameboard.areAllShipsPlaced()) {
