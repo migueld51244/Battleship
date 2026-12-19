@@ -20,8 +20,6 @@ export const selectorsMap = {
   resetPlacementsBtn: "#reset-placements",
   passGameBtn: "#pass-game-btn",
   endTurnBtn: "#end-turn-btn",
-  showWinnerBoardBtn: "#show-winner-board-btn",
-  showLoserBoardBtn: "#show-loser-board-btn",
 };
 
 export function createSPForm() {
@@ -84,25 +82,16 @@ export function render(player, adversary) {
   const board = renderBoard(player);
   const attacks = renderAttack(adversary || player);
   playerBoard.append(board, attacks);
-
-  const controlsWrapper = document.createElement("div");
+  main.append(p, playerBoard);
   if (!adversary.cpu) {
+    const controlsWrapper = document.createElement("div");
     const endTurn = document.createElement("button");
     endTurn.id = "end-turn-btn";
     endTurn.textContent = "End Turn";
     endTurn.disabled = true;
     controlsWrapper.append(endTurn);
+    main.append(controlsWrapper);
   }
-  const showWinnerBoard = document.createElement("button");
-  showWinnerBoard.id = "show-winner-board-btn";
-  showWinnerBoard.textContent = "Show winner's board";
-  showWinnerBoard.disabled = true;
-  const showLoserBoard = document.createElement("button");
-  showLoserBoard.id = "show-loser-board-btn";
-  showLoserBoard.textContent = "Show loser's board";
-  showLoserBoard.disabled = true;
-  controlsWrapper.append(showWinnerBoard, showLoserBoard);
-  main.append(p, playerBoard, controlsWrapper);
 }
 
 export function renderBoardWithPlacement(player, cpu = false) {
