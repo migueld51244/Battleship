@@ -265,9 +265,7 @@ export function insertShip(e, orientation) {
 }
 
 export function getOpponent() {
-  return (opponent = controller.players.find(
-    (other) => other !== controller.currentPlayer,
-  ));
+  return controller.players.find((other) => other !== controller.currentPlayer);
 }
 
 export function toggleCurrentPlayer() {

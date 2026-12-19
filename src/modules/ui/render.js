@@ -85,6 +85,7 @@ export function render(player, adversary) {
   main.append(p, playerBoard);
   if (!adversary.cpu) {
     const controlsWrapper = document.createElement("div");
+    controlsWrapper.classList.add('game-controls')
     const endTurn = document.createElement("button");
     endTurn.id = "end-turn-btn";
     endTurn.textContent = "End Turn";
@@ -109,7 +110,10 @@ export function renderBoardWithPlacement(player, cpu = false) {
   proceedBtn.setAttribute("disabled", "true");
   proceedBtn.id = "proceed-game";
   proceedBtn.classList.add("start-game-btn");
-  boardWrapper.append(boardName, board, resetPlacementBtn, proceedBtn);
+  const buttonsWrapper = document.createElement("div");
+  buttonsWrapper.classList.add("game-controls");
+  buttonsWrapper.append(resetPlacementBtn, proceedBtn);
+  boardWrapper.append(boardName, board, buttonsWrapper);
   return boardWrapper;
 }
 
