@@ -18,6 +18,10 @@ export const selectorsMap = {
   proceedGameBtn: "#proceed-game",
   resetGameBtn: "#reset-game-btn",
   resetPlacementsBtn: "#reset-placements",
+  passGameBtn: "#pass-game-btn",
+  endTurnBtn: "#end-turn-btn",
+  showWinnerBoardBtn: "#show-winner-board-btn",
+  showLoserBoardBtn: "#show-loser-board-btn",
 };
 
 export function createSPForm() {
@@ -80,7 +84,25 @@ export function render(player, adversary) {
   const board = renderBoard(player);
   const attacks = renderAttack(adversary || player);
   playerBoard.append(board, attacks);
-  main.append(p, playerBoard);
+
+  const controlsWrapper = document.createElement("div");
+  if (!adversary.cpu) {
+    const endTurn = document.createElement("button");
+    endTurn.id = "end-turn-btn";
+    endTurn.textContent = "End Turn";
+    endTurn.disabled = true;
+    controlsWrapper.append(endTurn);
+  }
+  const showWinnerBoard = document.createElement("button");
+  showWinnerBoard.id = "show-winner-board-btn";
+  showWinnerBoard.textContent = "Show winner's board";
+  showWinnerBoard.disabled = true;
+  const showLoserBoard = document.createElement("button");
+  showLoserBoard.id = "show-loser-board-btn";
+  showLoserBoard.textContent = "Show loser's board";
+  showLoserBoard.disabled = true;
+  controlsWrapper.append(showWinnerBoard, showLoserBoard);
+  main.append(p, playerBoard, controlsWrapper);
 }
 
 export function renderBoardWithPlacement(player, cpu = false) {
@@ -208,4 +230,18 @@ export function clearGameUI() {
   document.querySelector(selectorsMap.singlePlayerBtn).disabled = false;
   document.querySelector(selectorsMap.multiPlayerBtn).disabled = false;
   document.querySelector(selectorsMap.drawerContent).replaceChildren();
+}
+
+export function renderPassScreen() {
+  const screenBg = document.createElement("div");
+  const passBtn = document.createElement("button");
+  screenBg.classList.add("pass-screen-wrapper");
+  passBtn.id = "pass-game-btn";
+  passBtn.textContent = "Proceed";
+  screenBg.append(passBtn);
+  document.body.append(screenBg);
+}
+
+export function removePassScreen() {
+  document.querySelector(".pass-screen-wrapper").remove();
 }

@@ -15,6 +15,8 @@ import {
   closeDrawer,
   createMPForm,
   createSPForm,
+  removePassScreen,
+  renderPassScreen,
   selectorsMap,
 } from "./render.js";
 
@@ -166,6 +168,7 @@ document.querySelector(selectorsMap.main).addEventListener("click", (e) => {
         return;
       }
     }
+    renderPassScreen();
 
     if (controller.allPlayersPlacedShips()) {
       renderTurn(controller.currentPlayer);
@@ -191,21 +194,26 @@ document.querySelector(selectorsMap.main).addEventListener("click", (e) => {
     if (move) {
       togglePassingTurn(true);
       renderTurn(attackingPlayer);
+      if (!controller.isOpponentCPU)
+        document.querySelector(selectorsMap.endTurnBtn).disabled = false;
       if (controller.gameOver) {
+        document.querySelector(selectorsMap.endTurnBtn).disabled = true;
+        document.querySelector(selectorsMap.showWinnerBoardBtn).disabled =
+          false;
+        document.querySelector(selectorsMap.showLoserBoardBtn).disabled = false;
         document.querySelector(".curr-p-name").textContent =
           `${controller.currentPlayer.name} Won!`;
         return;
       }
-      const turnParams = setTimeout(() => {
-        togglePassingTurn(false);
-        renderCurrentTurn();
-      }, 1000);
-      updateTurn(turnParams);
     } else return;
     if (controller.isOpponentCPU) {
       makeCPUMove();
       if (controller.gameOver) {
+        document.querySelector(selectorsMap.showWinnerBoardBtn).disabled =
+          false;
+        document.querySelector(selectorsMap.showLoserBoardBtn).disabled = false;
         clearTurn();
+
         const human = controller.players.find(
           (player) => player !== controller.currentPlayer,
         );
@@ -233,5 +241,25 @@ document
 document.querySelector(selectorsMap.main).addEventListener("click", (e) => {
   if (e.target.matches(selectorsMap.resetPlacementsBtn)) {
     resetPlacements();
+  }
+});
+
+document.body.addEventListener("click", (e) => {
+  if (e.target.matches(selectorsMap.passGameBtn)) {
+    const controller = getController();
+    if (!controller.isOpponentCPU) {
+      removePassScreen();
+    }
+  }
+});
+
+document.querySelector(selectorsMap.main).addEventListener("click", (e) => {
+  if (e.target.matches(selectorsMap.endTurnBtn)) {
+    renderPassScreen();
+    const turnParams = setTimeout(() => {
+      togglePassingTurn(false);
+      renderCurrentTurn();
+    }, 50);
+    updateTurn(turnParams);
   }
 });
