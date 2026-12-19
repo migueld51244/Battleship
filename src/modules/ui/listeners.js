@@ -13,7 +13,7 @@ import {
   createMPForm,
   createSPForm,
   selectorsMap,
-} from "../render.js";
+} from "./render.js";
 
 import {
   startSingleplayer,
@@ -33,8 +33,8 @@ import {
   clearPreview,
   render,
   renderBoardWithPlacement,
-} from "../render.js";
-import { Ship } from "../ship.js";
+} from "./render.js";
+import { Ship } from "../instances/ship.js";
 
 document
   .querySelector(selectorsMap.singlePlayerBtn)

@@ -1,12 +1,12 @@
-import { Player } from "./player.js";
-import { Ship } from "./ship.js";
-import { GameController } from "./gamecontroller.js";
+import { Player } from "./instances/player.js";
+import { Ship } from "./instances/ship.js";
+import { GameController } from "./instances/gamecontroller.js";
 import {
   render,
   renderBoard,
   renderBoardWithPlacement,
   renderShipsOnDrawer,
-} from "./render.js";
+} from "./ui/render.js";
 
 let controller;
 let isPassingTurn = false;

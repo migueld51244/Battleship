@@ -1,4 +1,4 @@
-import { resetOrientation } from "./gameDriver.js";
+import { resetOrientation } from "../gameDriver.js";
 
 export const selectorsMap = {
   main: "main",
